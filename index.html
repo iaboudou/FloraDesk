@@ -54,7 +54,7 @@
         <!-- main -->
         <main class="page-content" id="app-content"></main>
 
-        <!-- dashboard -->
+        <!-- dashboard ----------------------->
         <template id="dashboard-template">
           <section class="dashboard">
             <!-- header -->
@@ -121,7 +121,9 @@
                       placeholder="Search a city..."
                       value=""
                     />
-                    <button type="submit" class="weather-search-button">Search</button>
+                    <button type="submit" class="weather-search-button">
+                      Search
+                    </button>
                   </div>
                 </form>
 
@@ -161,6 +163,161 @@
             </div>
           </section>
         </template>
+
+        <!-- inventory ----------------------->
+        <template id="inventory-template">
+          <section class="inventory-page">
+            <header class="inventory-header">
+              <div class="inventory-title">
+                <h1>Plant Inventory</h1>
+                <p>Manage your plants and stock.</p>
+              </div>
+
+              <div class="inventory-tools">
+                <input
+                  type="search"
+                  id="plant-search"
+                  placeholder="Search plants..."
+                />
+
+                <select id="category-filter">
+                  <option value="all">All Categories</option>
+                  <option value="Aromatique">Aromatique</option>
+                  <option value="Plante d'intérieur">Plante d'intérieur</option>
+                  <option value="Arbre fruitier">Arbre fruitier</option>
+                  <option value="Succulente">Succulente</option>
+                </select>
+
+                <button id="add-plant-btn">+ Add Plant</button>
+              </div>
+            </header>
+
+            <div id="plants-container" class="plants-grid"></div>
+          </section>
+        </template>
+
+        <!-- inventory elemnt ----------------------->
+        <template id="inventory-element-template">
+          <article class="plant-card">
+            <img src="" class="plant-image" />
+
+            <div class="plant-info">
+              <div class="plant-heading">
+                <h3 class="plant-name"></h3>
+                <span class="stock-badge"></span>
+              </div>
+              <p class="plant-scientific-name"></p>
+            </div>
+
+            <div class="plant-details">
+              <span class="plant-category"></span>
+              <span class="plant-exposition"></span>
+              <span class="plant-watering"></span>
+            </div>
+
+            <div class="plant-stock">
+              <span class="plant-quantity"></span>
+              <span class="plant-price"></span>
+            </div>
+
+            <div class="plant-actions">
+              <button class="edit-plant-btn">Edit</button>
+              <button class="delete-plant-btn">Delete</button>
+            </div>
+          </article>
+        </template>
+
+        <!-- add and update inventory element modale ------------------>
+
+        <dialog id="plant-modal" class="plant-modal">
+          <form class="plant-form">
+            <div class="modal-header">
+              <h2 id="modal-title">Add plant</h2>
+            </div>
+
+            <div class="form-group">
+              <label for="plant-name">Plant name</label>
+              <input id="plant-name" type="text" />
+            </div>
+
+            <div class="form-group">
+              <label for="scientific-name">Scientific name</label>
+              <input id="scientific-name" type="text" />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="">Select category</option>
+                <option>Aromatique</option>
+                <option>Plante d'intérieur</option>
+                <option>Arbre fruitier</option>
+                <option>Succulente</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="exposition">Exposition</label>
+              <select id="exposition">
+                <option value="">Select exposure</option>
+                <option>Plein soleil</option>
+                <option>Mi-ombre</option>
+                <option>Ombre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="watering">Watering</label>
+              <select id="watering">
+                <option value="">Select frequency</option>
+                <option>Faible</option>
+                <option>Modéré</option>
+                <option>Fréquent</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input id="quantity" type="number" min="0" />
+              </div>
+
+              <div class="form-group">
+                <label for="price">Price (DH)</label>
+                <input id="price" type="number" min="0" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="image">Image URL </label>
+              <input id="image" type="url" />
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="cancel-btn">Cancel</button>
+              <button type="submit" class="plant-save-btn">Save plant</button>
+            </div>
+
+            <div class="modal-add-update-error" hidden>invalid</div>
+          </form>
+        </dialog>
+
+        <!-- inventory delete modale ---------------->
+
+        <dialog id="delete-confirm-modal" class="delete-modal">
+          <div class="delete-modal-content">
+            <div class="delete-icon">!</div>
+            <h2>Delete plant?</h2>
+            <p>
+              Are you sure you want to delete this plant? This action cannot be
+              undone.
+            </p>
+            <div class="delete-modal-actions">
+              <button type="button" class="cancel-delete-btn">Cancel</button>
+              <button type="submit" class="confirm-delete-btn">Delete</button>
+            </div>
+          </div>
+        </dialog>
       </div>
     </div>
   </body>
