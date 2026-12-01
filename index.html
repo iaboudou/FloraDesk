@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FloraDesk" />
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- sidebar -->
+      <aside class="sidebar">
+        <!-- logo -->
+        <a class="logo" href="#" data-page="dashboard">
+          <span class="logo-name">flora<span>desk</span></span>
+        </a>
+
+        <!-- menu -->
+        <div class="menu">
+          <p class="menu-sidebar-label">WORKSPACE</p>
+          <nav class="menu-navigation" aria-label="Main Menu navigation">
+            <button
+              type="button"
+              class="menu-navigation-nav-link is-active id-dashboard"
+              data-page="dashboard"
+            >
+              <span>Dashboard</span>
+            </button>
+            <button
+              type="button"
+              class="menu-navigation-nav-link id-inventory"
+              data-page="inventory"
+            >
+              <span>Inventory</span>
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- header -->
+      <div class="main-area">
+        <header class="header">
+          <div class="header-left">
+            <p class="current-section">
+              <button id="menu-toggle" type="button">Workspace</button>
+              <span>/</span>
+              <strong class="header-current-section-label"></strong>
+            </p>
+          </div>
+        </header>
+
+        <!-- main -->
+        <main class="page-content" id="app-content"></main>
+
+        <!-- dashboard -->
+        <template id="dashboard-template">
+          <section class="dashboard">
+            <!-- header -->
+            <header class="dashboard-header">
+              <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your nursery overview.</p>
+              </div>
+            </header>
+
+            <!-- KPIs -->
+            <div class="dashboard-kpis">
+              <article>
+                <h3>Total References</h3>
+                <p id="total-references">0</p>
+                <span>Plant varieties</span>
+              </article>
+
+              <article>
+                <h3>Total Quantity</h3>
+                <p id="total-quantity">0</p>
+                <span>Units in stock</span>
+              </article>
+
+              <article>
+                <h3>Total Value</h3>
+                <p id="total-value">0 DH</p>
+                <span>Inventory value</span>
+              </article>
+            </div>
+
+            <!-- Main Dashboard Content -->
+            <div class="dashboard-content">
+              <!-- Critical Stock Widget -->
+              <section class="critical-stock-section">
+                <div class="widget-header">
+                  <div>
+                    <h2>Critical Stock</h2>
+                    <p>Plants that need restocking</p>
+                  </div>
+                  <span class="plants-critical-stock-count">0</span>
+                </div>
+
+                <div class="plants-in-critical-stock">
+                  <p>No critical stock at the moment.</p>
+                </div>
+              </section>
+
+              <!-- Weather Widget -->
+              <section class="weather-section">
+                <div class="widget-header">
+                  <div>
+                    <h2>Weather</h2>
+                    <p>Local weather conditions</p>
+                  </div>
+                </div>
+
+                <form id="weather-form">
+                  <label for="weather-city-input">Choose a city</label>
+                  <div class="weather-search">
+                    <input
+                      type="text"
+                      class="weather-city-input"
+                      placeholder="Search a city..."
+                      value=""
+                    />
+                    <button type="submit" class="weather-search-button">Search</button>
+                  </div>
+                </form>
+
+                <div id="weather-loading" hidden>Loading weather...</div>
+
+                <div id="weather-error" hidden>
+                  Unable to retrieve weather. Please try again.
+                </div>
+
+                <div id="weather-data">
+                  <div class="weather-main">
+                    <div>
+                      <p id="weather-city">Nador</p>
+                      <h3 id="weather-temperature">--°C</h3>
+                      <p id="weather-condition">Waiting for data...</p>
+                    </div>
+                  </div>
+
+                  <div class="weather-details">
+                    <article>
+                      <span>Wind speed</span>
+                      <strong id="weather-wind">-- km/h</strong>
+                    </article>
+
+                    <article>
+                      <span>Precipitation</span>
+                      <strong id="weather-precipitation">-- mm</strong>
+                    </article>
+                  </div>
+
+                  <div class="weather-advice">
+                    <h3>Plant care advice</h3>
+                    <p id="weather-advice">Weather advice will appear here.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+        </template>
+      </div>
+    </div>
+  </body>
+</html>
