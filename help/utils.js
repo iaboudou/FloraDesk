@@ -42,3 +42,14 @@ export function getPlantCareAdvice(temperature, precipitation) {
 }
 
 //
+export function htmlCriticalQuantity() {
+  let el = document.createElement("div");
+  el.innerHTML = `
+  <div class="plant-card">
+    <h3 class="critical-plante-name"></h3>
+    <p class="critical-plante-quantity"></p>
+  </div>`;
+  return el;
+}
+
+//

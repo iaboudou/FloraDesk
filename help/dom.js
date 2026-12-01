@@ -78,3 +78,49 @@ export async function weatherSearchButton(e) {
     }
   }
 }
+
+function renderKpis(kpis) {
+  document.querySelector("#total-references").textContent =
+    kpis.total_references;
+  document.querySelector("#total-quantity").textContent = kpis.total_quantity;
+  document.querySelector("#total-value").textContent = `${kpis.total_value} DH`;
+}
+
+export function renderPlantsQuantities() {
+  let a = document.querySelector(".plants-in-critical-stock");
+  a.innerHTML = "";
+  let count = 0;
+  const plants = JSON.parse(localStorage.getItem("plants"));
+  plants.forEach((p) => {
+    if (p.quantity <= 5) {
+      count++;
+      let div = htmlCriticalQuantity();
+      div.querySelector(".critical-plante-name").textContent = p.name;
+      div.querySelector(".critical-plante-quantity").textContent = p.quantity;
+      a.append(div);
+    }
+  });
+
+  document.querySelector(".plants-critical-stock-count").textContent = count;
+}
+
+// render la page inventory ------------------------------------------------
+export async function renderInventory(e) {
+  if (e != "refrech-inventory" && !e.target.closest(".id-inventory")) return;
+  clearPage();
+  savePageToLocalStorage("Inventory");
+  updateSideBar("Inventory");
+  const inventoryTemplate = document.querySelector("#inventory-template");
+  const appContent = document.querySelector("#app-content");
+  appContent.innerHTML = "";
+  appContent.appendChild(inventoryTemplate.content.cloneNode(true));
+
+  await renderInventoriesToDOM();
+}
+
+export function closeOpensidebar(e) {
+  if (!e.target.closest("#app-content")) return;
+  if (sideBarIsOpen) {
+    closesidebar();
+  }
+}
