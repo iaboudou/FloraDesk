@@ -124,3 +124,82 @@ export function closeOpensidebar(e) {
     closesidebar();
   }
 }
+
+export async function renderInventoriesToDOM(filteredPlants) {
+  const plants =
+    filteredPlants ||
+    datafilterByCategory(
+      document.querySelector("#category-filter").value || "all",
+    );
+  const container = document.querySelector("#plants-container");
+  container.innerHTML = "";
+
+  plants.forEach((p) => {
+    let el = document
+      .querySelector("#inventory-element-template")
+      .content.cloneNode(true);
+    el.querySelector(".plant-card").dataset.id = p.id;
+
+    let img = el.querySelector(".plant-image");
+    img.src = p.image;
+    img.onerror = () => {
+      img.src =
+        "https://images.vexels.com/media/users/3/131782/isolated/preview/4833130cb7d9b85e4134262733da8b6d-plant-icon.png";
+    };
+    el.querySelector(".plant-image").alt = p.name;
+    el.querySelector(".plant-name").textContent = p.name;
+    el.querySelector(".plant-scientific-name").textContent = p.scientificName;
+    el.querySelector(".plant-category").textContent = p.category;
+    el.querySelector(".plant-exposition").textContent = p.exposition;
+    el.querySelector(".plant-watering").textContent = p.watering;
+    el.querySelector(".plant-quantity").textContent = `Quantity: ${p.quantity}`;
+    el.querySelector(".plant-price").textContent = `${p.price} DH`;
+    const badge = el.querySelector(".stock-badge");
+
+    if (p.quantity <= 5) {
+      badge.textContent = "Critical stock";
+      badge.style.background = "#fee2e2";
+      badge.style.color = "#b91c1c";
+    } else {
+      badge.remove();
+    }
+    container.append(el);
+  });
+}
+
+// save new plant added or updated
+export async function saveNewPlantAdded(e) {
+  let form = e.target.closest(".plant-form");
+  if (!form) return;
+  const newPlant = newPlantFromForm();
+
+  const validate = validFormPlant(newPlant);
+  if (typeof validate === "string") {
+    showErrorInputFormAddInventory(validate);
+    return;
+  }
+  const modal = document.querySelector("#plant-modal");
+  if (modal.dataset.mode === "update") {
+    newPlant.id = modal.dataset.id;
+    updatenewPlantToDB(newPlant);
+  } else {
+    addnewPlantToDB(newPlant);
+  }
+  clearModal();
+  await renderInventoriesToDOM();
+
+  console.log(newPlant);
+}
+
+export async function saveDeleteInventoryElement(e) {
+  if (!e.target.closest(".confirm-delete-btn")) return;
+  e.preventDefault();
+
+  const modal = document.querySelector("#delete-confirm-modal");
+  const id = modal.dataset.id;
+  const plants = JSON.parse(localStorage.getItem("plants")) || [];
+  const updatedPlants = plants.filter((p) => p.id !== id);
+  localStorage.setItem("plants", JSON.stringify(updatedPlants));
+  modal.close();
+  await renderInventoriesToDOM();
+}
