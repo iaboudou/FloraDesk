@@ -75,3 +75,9 @@ FloraDesk uses [Open-Meteo](https://open-meteo.com/) to retrieve weather informa
 
 Project tasks and development progress were organized and tracked using Jira, following an Agile workflow.
 ![](/screenshoots/jira.png)
+
+
+### presentation 
+
+[canva presentation link](https://canva.link/bpd7cjgojfn2r54)
+
