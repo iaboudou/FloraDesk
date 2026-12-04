@@ -203,3 +203,40 @@ export async function saveDeleteInventoryElement(e) {
   modal.close();
   await renderInventoriesToDOM();
 }
+
+export function renderInventoryAfterChngeCategory(e) {
+  if (!e.target.matches("#category-filter")) return;
+
+  const category = e.target.value || "all";
+  const search = (document.querySelector("#plant-search").value || "")
+    .toLowerCase()
+    .trim();
+  const plants = JSON.parse(localStorage.getItem("plants")) || [];
+
+  const filteredPlants = plants.filter(
+    (p) =>
+      (category === "all" || p.category === category) &&
+      (p.name.toLowerCase().includes(search) ||
+        p.scientificName.toLowerCase().includes(search)),
+  );
+
+  renderInventoriesToDOM(filteredPlants);
+}
+
+export function searchInventory(e) {
+  if (!e.target.matches("#plant-search")) return;
+
+  const search = e.target.value.toLowerCase().trim();
+  const category =
+    document.querySelector("#category-filter").value || "all";
+  const plants = JSON.parse(localStorage.getItem("plants")) || [];
+
+  const filteredPlants = plants.filter(
+    (p) =>
+      (category === "all" || p.category === category) &&
+      (p.name.toLowerCase().includes(search) ||
+        p.scientificName.toLowerCase().includes(search)),
+  );
+
+  renderInventoriesToDOM(filteredPlants);
+}

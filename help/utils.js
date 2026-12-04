@@ -187,3 +187,9 @@ export function showInvetoryDeleteModal(e) {
   modal.showModal();
 }
 
+export function datafilterByCategory(cat) {
+  const plants = JSON.parse(localStorage.getItem("plants")) || [];
+  return cat === "all" || !cat
+    ? plants
+    : plants.filter((p) => p.category === cat);
+}

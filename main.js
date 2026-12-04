@@ -55,3 +55,14 @@ document.addEventListener("submit", async (e) => {
 
   saveNewPlantAdded(e);
 });
+
+// ----------------------------------- change event
+document.addEventListener("change", (e) => {
+  renderInventoryAfterChngeCategory(e);
+});
+
+//
+
+document.addEventListener("input", (e) => {
+  searchInventory(e);
+});
