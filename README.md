@@ -81,3 +81,4 @@ Project tasks and development progress were organized and tracked using Jira, fo
 
 [canva presentation link](https://canva.link/bpd7cjgojfn2r54)
 
+[deployed in github pages ](https://iaboudou.github.io/FloraDesk/)
