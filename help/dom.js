@@ -37,12 +37,12 @@ export async function renderDashboard(e) {
   clearPage();
   savePageToLocalStorage("Dashboard");
   updateSideBar("Dashboard");
-  let fetchedWeather = await requestWeather("nador");
+  let fetchedWeather = await requestWeather("nador").catch(() => null);
   const template = document.querySelector("#dashboard-template");
   if (!template) return;
   const appContent = document.querySelector("#app-content");
   appContent.appendChild(template.content.cloneNode(true));
-  renderfetchedWeathertoDom(fetchedWeather);
+  if (fetchedWeather) renderfetchedWeathertoDom(fetchedWeather);
 
   let kpi_s = await requestKpis();
   renderKpis(kpi_s);
@@ -71,10 +71,10 @@ export async function weatherSearchButton(e) {
   } else {
     let fetchedWeather = await requestWeather(city);
     if (!fetchedWeather) {
-      // show not fetched ------------------
+      throw new Error("can't fetch weather data");
+      
     } else {
       renderfetchedWeathertoDom(fetchedWeather);
-      // show fetched ------------------
     }
   }
 }
@@ -90,7 +90,7 @@ export function renderPlantsQuantities() {
   let a = document.querySelector(".plants-in-critical-stock");
   a.innerHTML = "";
   let count = 0;
-  const plants = JSON.parse(localStorage.getItem("plants"));
+  const plants = JSON.parse(localStorage.getItem("plants")) || [];
   plants.forEach((p) => {
     if (p.quantity <= 5) {
       count++;
@@ -198,6 +198,7 @@ export async function saveDeleteInventoryElement(e) {
   const modal = document.querySelector("#delete-confirm-modal");
   const id = modal.dataset.id;
   const plants = JSON.parse(localStorage.getItem("plants")) || [];
+  if (!plants.some((p) => p.id === id)) return;
   const updatedPlants = plants.filter((p) => p.id !== id);
   localStorage.setItem("plants", JSON.stringify(updatedPlants));
   modal.close();
@@ -227,8 +228,7 @@ export function searchInventory(e) {
   if (!e.target.matches("#plant-search")) return;
 
   const search = e.target.value.toLowerCase().trim();
-  const category =
-    document.querySelector("#category-filter").value || "all";
+  const category = document.querySelector("#category-filter").value || "all";
   const plants = JSON.parse(localStorage.getItem("plants")) || [];
 
   const filteredPlants = plants.filter(

@@ -5,7 +5,9 @@ export async function requestWeather(city) {
     let res1 = await fetch(
       `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr&format=json`,
     );
-    let json1 = (await res1.json()).results[0];
+    if (!res1.ok) throw new Error("error while fetching");
+    let json1 = (await res1.json()).results?.[0];
+    if (!json1) throw new Error("data missing");
 
     let latitude = json1.latitude;
     let longitude = json1.longitude;
@@ -14,9 +16,11 @@ export async function requestWeather(city) {
     let res2 = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`,
     );
+    if (!res2.ok) throw new Error("error while fetching");
 
     let json2 = await res2.json();
     const current = json2.current;
+    if (!current) throw new Error("data missing");
 
     return {
       id: json1.id,
@@ -39,8 +43,10 @@ export async function requestKpis() {
 
     if (!plants) {
       let res = await fetch("./plants.json");
+      if (!res.ok) throw new Error("Error fetching plants data");
       let data = await res.json();
-      plants = data.plants;
+      plants = data?.plants;
+      if (!Array.isArray(plants)) throw new Error("Error fetching plants data");
       localStorage.setItem("plants", JSON.stringify(plants));
     }
 

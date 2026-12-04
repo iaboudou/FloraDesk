@@ -132,8 +132,10 @@ export function validFormPlant(plant) {
   if (!plant.category) return "Please select a category.";
   if (!plant.exposition) return "Please select an exposure.";
   if (!plant.watering) return "Please select a watering frequency.";
-  if (plant.quantity < 0) return "Quantity cannot be negative.";
-  if (plant.price <= 0) return "Price must be greater than 0.";
+  if (typeof plant.quantity !== "number" || plant.quantity < 0)
+    return "Quantity cannot be negative.";
+  if (typeof plant.price !== "number" || plant.price <= 0)
+    return "Price must be greater than 0.";
   if (plant.image && !/^https?:\/\/.+/.test(plant.image))
     return "Please enter a valid image URL.";
   return true;
