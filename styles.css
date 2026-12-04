@@ -12,8 +12,11 @@
 
   --color-red-1: #c65b50;
   --color-red-2: #d6a85f;
-
   --color-red-3: #dc2626;
+  --color-red-4: #fee2e2;
+  
+
+  --color-black-1: rgb(0, 0, 0);
 
   --radius-1: 20px;
   --radius-2: 13px;
@@ -473,7 +476,7 @@ a {
 }
 
 #weather-error {
-  background: #fff0ee;
+  background: var(--color-white-4);
   color: var(--color-red-1);
 }
 
@@ -515,7 +518,7 @@ a {
   flex-shrink: 0;
   padding: 6px 9px;
   border-radius: 20px;
-  background: #fff0ee;
+  background: var(--color-white-4);
   color: var(--color-red-1);
   font-size: 11px;
   font-weight: 600;
@@ -572,4 +575,409 @@ a {
   .plants-in-critical-stock {
     grid-template-columns: repeat(1, 1fr);
   }
+}
+
+/* inventory ------------------------------------------------------------------------- */
+.inventory-page {
+  padding: 24px;
+}
+
+.inventory-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.inventory-title h1 {
+  margin: 0;
+  font-size: 26px;
+}
+.inventory-title p {
+  margin: 6px 0 0;
+  color: var(--color-gray-1);
+}
+
+.inventory-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventory-tools input,
+.inventory-tools select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--color-white-1);
+  border-radius: 8px;
+  outline: none;
+}
+
+.inventory-tools input {
+  width: 220px;
+}
+
+#add-plant-btn {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-green-1);
+  color: var(--color-white-3);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .inventory-page {
+    padding: 16px;
+  }
+
+  .inventory-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .inventory-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inventory-tools input {
+    grid-column: span 2;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .inventory-tools select,
+  #add-plant-btn {
+    width: 100%;
+  }
+}
+
+/* inventory Element ------------------------------------------------------------------- */
+#plants-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.plant-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 18px;
+  background: var(--color-white-2);
+  border: 1px solid var(--color-white-1);
+  border-radius: 8px;
+}
+
+.plant-image {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--color-white-1);
+}
+
+.plant-info {
+  flex: 1.4;
+}
+
+.plant-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plant-name {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-green-2);
+}
+
+.plant-scientific-name {
+  margin: 3px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--color-gray-1);
+}
+
+.stock-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.plant-details {
+  display: flex;
+  flex: 1.6;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plant-details span {
+  padding: 3px 9px;
+  border-radius: 4px;
+  color: var(--color-gray-1);
+  font-size: 12px;
+}
+
+.plant-stock {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--color-gray-1);
+}
+
+.plant-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-green-1);
+}
+
+.plant-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.plant-actions button {
+  padding: 6px 14px;
+  border: 1px solid var(--color-white-1);
+  border-radius: 4px;
+  color: var(--color-gray-1);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.edit-plant-btn {
+  color: var(--color-gray-1);
+}
+
+@media (max-width: 900px) {
+  .plant-card {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+
+  .plant-info {
+    flex: 1;
+  }
+
+  .plant-details,
+  .plant-stock {
+    flex: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .plant-card {
+    gap: 12px;
+  }
+
+  .plant-image {
+    width: 64px;
+    height: 64px;
+  }
+
+  .plant-info {
+    flex: 1;
+  }
+
+  .plant-details {
+    flex-basis: 100%;
+  }
+
+  .plant-stock {
+    flex-basis: 100%;
+  }
+
+  .plant-actions {
+    flex-basis: 100%;
+  }
+
+  .plant-stock {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .plant-details {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .plant-details span {
+    font-size: 10px;
+    background: var(--color-white-3);
+  }
+
+  .plant-actions button {
+    flex: 1;
+    padding: 5px 0;
+  }
+}
+
+/* update inventory element modale ----------------------------------------------------------- */
+
+.plant-modal {
+  width: min(90%, 500px);
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--color-white-2);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.plant-modal::backdrop {
+  background: var(--color-black-1);
+  opacity: 0.8;
+}
+
+.plant-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-header,
+.modal-actions,
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group input,
+.form-group select {
+  outline: none;
+  border: none;
+  background-color: var(--color-white-3);
+  border: 1px solid var(--color-gray-1);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.modal-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.modal-add-update-error {
+  height: 15px;
+  color: var(--color-red-3);
+  font-size: 13px;
+  font-weight: bold;
+  padding-left: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .form-group input,
+  .form-group select {
+    background-color: var(--color-white-3);
+  }
+}
+
+/* inventory delete modal -------------------------------------- */
+
+.delete-modal {
+  width: min(90%, 400px);
+  border: none;
+  border-radius: 12px;
+  background: var(--color-white-2);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.delete-modal::backdrop {
+  background: var(--color-black-1);
+  opacity: 0.8;
+}
+
+.delete-modal-content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.delete-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-red-4);
+  color: var(--color-red-3);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.delete-modal-content h2 {
+  margin: 0 0 10px;
+  color: var(--color-green-2);
+}
+
+.delete-modal-content p {
+  margin: 0 0 24px;
+  color: var(--color-gray-1);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.delete-modal-actions button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-delete-btn {
+  background: var(--color-white-1);
+  color: var(--color-green-1);
+}
+
+.confirm-delete-btn {
+  background: var(--color-red-3);
+  color: var(--color-white-2);
 }
