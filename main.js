@@ -8,6 +8,7 @@ import {
   saveDeleteInventoryElement,
   renderInventoryAfterChngeCategory,
   searchInventory,
+  rendertheCardsSorted,
 } from "./help/dom.js";
 
 import {
@@ -59,6 +60,8 @@ document.addEventListener("submit", async (e) => {
 // ----------------------------------- change event
 document.addEventListener("change", (e) => {
   renderInventoryAfterChngeCategory(e);
+
+  rendertheCardsSorted(e)
 });
 
 //

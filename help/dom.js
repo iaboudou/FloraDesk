@@ -240,3 +240,23 @@ export function searchInventory(e) {
 
   renderInventoriesToDOM(filteredPlants);
 }
+
+export function rendertheCardsSorted(e) {
+  if (!e.target.matches("#sort")) return;
+
+  const plants = JSON.parse(localStorage.getItem("plants")) || [];
+
+  switch (e.target.value) {
+    case "by-name":
+      plants.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case "by-price":
+      plants.sort((a, b) => a.price - b.price);
+      break;
+    case "by-quantity":
+      plants.sort((a, b) => a.quantity - b.quantity);
+      break;
+  }
+
+  renderInventoriesToDOM(plants);
+}

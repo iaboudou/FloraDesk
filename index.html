@@ -187,6 +187,12 @@
                   <option value="Arbre fruitier">Arbre fruitier</option>
                   <option value="Succulente">Succulente</option>
                 </select>
+                <select id="sort">
+                  <option value="sort-by" disabled selected>sort by </option>
+                  <option value="by-name">name</option>
+                  <option value="by-price">price</option>
+                  <option value="by-quantity">quantity</option>
+                </select>
 
                 <button id="add-plant-btn">+ Add Plant</button>
               </div>
@@ -284,7 +290,7 @@
 
               <div class="form-group">
                 <label for="price">Price (DH)</label>
-                <input id="price" type="number" step="any"/>
+                <input id="price" type="number" step="any" />
               </div>
             </div>
 
