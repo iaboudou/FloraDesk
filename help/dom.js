@@ -83,7 +83,7 @@ function renderKpis(kpis) {
   document.querySelector("#total-references").textContent =
     kpis.total_references;
   document.querySelector("#total-quantity").textContent = kpis.total_quantity;
-  document.querySelector("#total-value").textContent = `${kpis.total_value} DH`;
+  document.querySelector("#total-value").textContent = `${kpis.total_value.toFixed(2)} DH`;
 }
 
 export function renderPlantsQuantities() {
