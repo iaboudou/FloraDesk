@@ -27,6 +27,16 @@ import {
       break;
     default:
       await renderDashboard("refrech-dashboard");
+
+
+      let container = document.querySelectorAll(".plant-card")
+      console.log("container", container)
+
+
+      let a = Array.from(container).filter(e => e.price > 10)
+
+      let newe = a.map(e => e.name)
+
   }
 })();
 
@@ -69,3 +79,4 @@ document.addEventListener("change", (e) => {
 document.addEventListener("input", (e) => {
   searchInventory(e);
 });
+
